@@ -1,13 +1,4 @@
 # AZ4C Campus Assignment, Level 2: What are customers complaining about?
-
-This is a Level 2 assignment for AZ4C's campus drive. It should take **about 8 to 10 hours**, and you have
-**3 days** to submit it. You only need free tools: Python 3.10 or newer, Git and a GitHub account. An AI model is
-optional.
-
-> **Keep the `reviews` folder and its function names as they are.** Our hidden tests run your code through
-> them, so a renamed or moved folder can't be graded. Add your own files and modules around them. We grade
-> one problem: if you started another level first, delete that level's folder before you hand in.
-
 ## The business
 
 TiffinRocket (a made-up company) delivers food from local restaurants. Customers leave about 2,000 reviews a
