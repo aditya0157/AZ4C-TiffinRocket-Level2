@@ -1,0 +1,711 @@
+{
+  "split": {
+    "train_size": 480,
+    "test_size": 120,
+    "train_pct": 0.8,
+    "test_pct": 0.2,
+    "group_overlap": 0,
+    "random_state": 42
+  },
+  "label_audit": {
+    "total_labelled": 600,
+    "unique_groups": 566,
+    "repeated_groups": 21,
+    "conflicting_groups_count": 3
+  },
+  "results": [
+    {
+      "name": "Approach A: Keywords & Rules",
+      "key": "approach_a_rules",
+      "train_time_sec": 0.0,
+      "inference_time_sec": 0.009839,
+      "est_time_per_1000_sec": 0.082,
+      "monetary_cost_per_1000_usd": 0.0,
+      "theme": {
+        "accuracy": 0.8,
+        "macro_f1": 0.7879,
+        "per_class": {
+          "late_delivery": {
+            "precision": 0.8889,
+            "recall": 0.5,
+            "f1": 0.64,
+            "support": 16
+          },
+          "cold_food": {
+            "precision": 0.9167,
+            "recall": 0.7857,
+            "f1": 0.8462,
+            "support": 14
+          },
+          "wrong_item": {
+            "precision": 0.875,
+            "recall": 0.8235,
+            "f1": 0.8485,
+            "support": 17
+          },
+          "rude_staff": {
+            "precision": 0.875,
+            "recall": 0.7778,
+            "f1": 0.8235,
+            "support": 9
+          },
+          "price": {
+            "precision": 0.8889,
+            "recall": 0.6667,
+            "f1": 0.7619,
+            "support": 12
+          },
+          "app_issue": {
+            "precision": 0.7692,
+            "recall": 0.7692,
+            "f1": 0.7692,
+            "support": 13
+          },
+          "other": {
+            "precision": 0.717,
+            "recall": 0.9744,
+            "f1": 0.8261,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            1,
+            0,
+            0,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            11,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            8,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            10,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            38
+          ]
+        ]
+      },
+      "sentiment": {
+        "accuracy": 0.8167,
+        "macro_f1": 0.7802,
+        "per_class": {
+          "positive": {
+            "precision": 0.8,
+            "recall": 0.8696,
+            "f1": 0.8333,
+            "support": 23
+          },
+          "negative": {
+            "precision": 0.875,
+            "recall": 0.863,
+            "f1": 0.869,
+            "support": 73
+          },
+          "neutral": {
+            "precision": 0.6522,
+            "recall": 0.625,
+            "f1": 0.6383,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            1,
+            2
+          ],
+          [
+            4,
+            63,
+            6
+          ],
+          [
+            1,
+            8,
+            15
+          ]
+        ]
+      },
+      "cv_summary": {
+        "note": "Deterministic rules; no supervised fitting"
+      }
+    },
+    {
+      "name": "Approach B: TF-IDF + Multinomial NB",
+      "key": "approach_b_nb",
+      "train_time_sec": 0.0342,
+      "inference_time_sec": 0.007718,
+      "est_time_per_1000_sec": 0.0643,
+      "monetary_cost_per_1000_usd": 0.0,
+      "theme": {
+        "accuracy": 0.875,
+        "macro_f1": 0.8493,
+        "per_class": {
+          "late_delivery": {
+            "precision": 0.8333,
+            "recall": 0.9375,
+            "f1": 0.8824,
+            "support": 16
+          },
+          "cold_food": {
+            "precision": 0.8,
+            "recall": 0.8571,
+            "f1": 0.8276,
+            "support": 14
+          },
+          "wrong_item": {
+            "precision": 0.8889,
+            "recall": 0.9412,
+            "f1": 0.9143,
+            "support": 17
+          },
+          "rude_staff": {
+            "precision": 0.875,
+            "recall": 0.7778,
+            "f1": 0.8235,
+            "support": 9
+          },
+          "price": {
+            "precision": 0.8,
+            "recall": 0.6667,
+            "f1": 0.7273,
+            "support": 12
+          },
+          "app_issue": {
+            "precision": 0.9091,
+            "recall": 0.7692,
+            "f1": 0.8333,
+            "support": 13
+          },
+          "other": {
+            "precision": 0.925,
+            "recall": 0.9487,
+            "f1": 0.9367,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            7,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            8,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            10,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            37
+          ]
+        ]
+      },
+      "sentiment": {
+        "accuracy": 0.85,
+        "macro_f1": 0.7992,
+        "per_class": {
+          "positive": {
+            "precision": 0.8636,
+            "recall": 0.8261,
+            "f1": 0.8444,
+            "support": 23
+          },
+          "negative": {
+            "precision": 0.8537,
+            "recall": 0.9589,
+            "f1": 0.9032,
+            "support": 73
+          },
+          "neutral": {
+            "precision": 0.8125,
+            "recall": 0.5417,
+            "f1": 0.65,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            4,
+            0
+          ],
+          [
+            0,
+            70,
+            3
+          ],
+          [
+            3,
+            8,
+            13
+          ]
+        ]
+      },
+      "cv_summary": {
+        "theme_best_params": {
+          "alpha": "0.1",
+          "ngram_range": "(1, 2)"
+        },
+        "theme_cv_macro_f1": 0.7344,
+        "theme_cv_accuracy": 0.7874,
+        "sentiment_best_params": {
+          "alpha": "0.1",
+          "ngram_range": "(1, 2)"
+        },
+        "sentiment_cv_macro_f1": 0.8552,
+        "sentiment_cv_accuracy": 0.8854
+      }
+    },
+    {
+      "name": "Approach C: Word+Char TF-IDF + LogReg",
+      "key": "approach_c_logreg",
+      "train_time_sec": 0.2565,
+      "inference_time_sec": 0.023589,
+      "est_time_per_1000_sec": 0.1966,
+      "monetary_cost_per_1000_usd": 0.0,
+      "theme": {
+        "accuracy": 0.8667,
+        "macro_f1": 0.8389,
+        "per_class": {
+          "late_delivery": {
+            "precision": 0.8333,
+            "recall": 0.9375,
+            "f1": 0.8824,
+            "support": 16
+          },
+          "cold_food": {
+            "precision": 0.8667,
+            "recall": 0.9286,
+            "f1": 0.8966,
+            "support": 14
+          },
+          "wrong_item": {
+            "precision": 0.9412,
+            "recall": 0.9412,
+            "f1": 0.9412,
+            "support": 17
+          },
+          "rude_staff": {
+            "precision": 0.6364,
+            "recall": 0.7778,
+            "f1": 0.7,
+            "support": 9
+          },
+          "price": {
+            "precision": 0.7143,
+            "recall": 0.8333,
+            "f1": 0.7692,
+            "support": 12
+          },
+          "app_issue": {
+            "precision": 1.0,
+            "recall": 0.6154,
+            "f1": 0.7619,
+            "support": 13
+          },
+          "other": {
+            "precision": 0.9459,
+            "recall": 0.8974,
+            "f1": 0.9211,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            7,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            10,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            8,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            35
+          ]
+        ]
+      },
+      "sentiment": {
+        "accuracy": 0.85,
+        "macro_f1": 0.7958,
+        "per_class": {
+          "positive": {
+            "precision": 0.85,
+            "recall": 0.7391,
+            "f1": 0.7907,
+            "support": 23
+          },
+          "negative": {
+            "precision": 0.875,
+            "recall": 0.9589,
+            "f1": 0.915,
+            "support": 73
+          },
+          "neutral": {
+            "precision": 0.75,
+            "recall": 0.625,
+            "f1": 0.6818,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            17,
+            4,
+            2
+          ],
+          [
+            0,
+            70,
+            3
+          ],
+          [
+            3,
+            6,
+            15
+          ]
+        ]
+      },
+      "cv_summary": {
+        "theme_best_params": {
+          "c_value": "2.0",
+          "class_weight": "balanced"
+        },
+        "theme_cv_macro_f1": 0.7874,
+        "theme_cv_accuracy": 0.827,
+        "sentiment_best_params": {
+          "c_value": "0.5",
+          "class_weight": "balanced"
+        },
+        "sentiment_cv_macro_f1": 0.8528,
+        "sentiment_cv_accuracy": 0.8792
+      }
+    },
+    {
+      "name": "Candidate Hybrid: LogReg + Rule Signals",
+      "key": "candidate_hybrid",
+      "train_time_sec": 0.4514,
+      "inference_time_sec": 0.045354,
+      "est_time_per_1000_sec": 0.3779,
+      "monetary_cost_per_1000_usd": 0.0,
+      "theme": {
+        "accuracy": 0.8667,
+        "macro_f1": 0.844,
+        "per_class": {
+          "late_delivery": {
+            "precision": 0.9167,
+            "recall": 0.6875,
+            "f1": 0.7857,
+            "support": 16
+          },
+          "cold_food": {
+            "precision": 0.9231,
+            "recall": 0.8571,
+            "f1": 0.8889,
+            "support": 14
+          },
+          "wrong_item": {
+            "precision": 0.9412,
+            "recall": 0.9412,
+            "f1": 0.9412,
+            "support": 17
+          },
+          "rude_staff": {
+            "precision": 0.7273,
+            "recall": 0.8889,
+            "f1": 0.8,
+            "support": 9
+          },
+          "price": {
+            "precision": 0.8889,
+            "recall": 0.6667,
+            "f1": 0.7619,
+            "support": 12
+          },
+          "app_issue": {
+            "precision": 0.7857,
+            "recall": 0.8462,
+            "f1": 0.8148,
+            "support": 13
+          },
+          "other": {
+            "precision": 0.8636,
+            "recall": 0.9744,
+            "f1": 0.9157,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            11,
+            1,
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            12,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            8,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            11,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            38
+          ]
+        ]
+      },
+      "sentiment": {
+        "accuracy": 0.825,
+        "macro_f1": 0.799,
+        "per_class": {
+          "positive": {
+            "precision": 0.8,
+            "recall": 0.8696,
+            "f1": 0.8333,
+            "support": 23
+          },
+          "negative": {
+            "precision": 0.9104,
+            "recall": 0.8356,
+            "f1": 0.8714,
+            "support": 73
+          },
+          "neutral": {
+            "precision": 0.6429,
+            "recall": 0.75,
+            "f1": 0.6923,
+            "support": 24
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            1,
+            2
+          ],
+          [
+            4,
+            61,
+            8
+          ],
+          [
+            1,
+            5,
+            18
+          ]
+        ]
+      },
+      "cv_summary": {
+        "theme_best_params": {
+          "c_value": "8.0",
+          "class_weight": "balanced"
+        },
+        "theme_cv_macro_f1": 0.8043,
+        "theme_cv_accuracy": 0.8291,
+        "sentiment_best_params": {
+          "c_value": "1.0",
+          "class_weight": "balanced"
+        },
+        "sentiment_cv_macro_f1": 0.82,
+        "sentiment_cv_accuracy": 0.85
+      }
+    }
+  ]
+}

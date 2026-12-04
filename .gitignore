@@ -1,0 +1,17 @@
+data/reviews.csv
+outputs/weekly_reports.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

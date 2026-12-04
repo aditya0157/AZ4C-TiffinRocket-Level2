@@ -1,0 +1,87 @@
+{
+  "trained_at_utc": "2026-12-04T13:49:32.060786+00:00",
+  "approach": "Approach C: Word (1-2) + Char_wb (3-5) TF-IDF + Logistic Regression",
+  "training_samples": 600,
+  "theme_distribution": {
+    "late_delivery": 83,
+    "cold_food": 70,
+    "wrong_item": 85,
+    "rude_staff": 45,
+    "price": 57,
+    "app_issue": 64,
+    "other": 196
+  },
+  "sentiment_distribution": {
+    "positive": 111,
+    "negative": 372,
+    "neutral": 117
+  },
+  "supported_themes": [
+    "late_delivery",
+    "cold_food",
+    "wrong_item",
+    "rude_staff",
+    "price",
+    "app_issue",
+    "other"
+  ],
+  "supported_sentiments": [
+    "positive",
+    "negative",
+    "neutral"
+  ],
+  "models": {
+    "theme": {
+      "artifact": "theme_model.joblib",
+      "algorithm": "LogisticRegression",
+      "hyperparameters": {
+        "C": 2.0,
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "random_state": 42,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_analyzer": "char_wb",
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "sublinear_tf": true
+      },
+      "train_time_sec": 0.2271,
+      "word_vocab_size": 2717,
+      "char_vocab_size": 4225
+    },
+    "sentiment": {
+      "artifact": "sentiment_model.joblib",
+      "algorithm": "LogisticRegression",
+      "hyperparameters": {
+        "C": 0.5,
+        "class_weight": "balanced",
+        "max_iter": 2000,
+        "random_state": 42,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_analyzer": "char_wb",
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "sublinear_tf": true
+      },
+      "train_time_sec": 0.1153,
+      "word_vocab_size": 2717,
+      "char_vocab_size": 4225
+    }
+  },
+  "dependencies": {
+    "python": "3.13.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5"
+  }
+}

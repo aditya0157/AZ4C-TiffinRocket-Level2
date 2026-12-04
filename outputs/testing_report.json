@@ -1,0 +1,96 @@
+{
+  "generated_at_utc": "2026-12-04T14:01:10.001614+00:00",
+  "test_execution": {
+    "total_tests": 41,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "sample_tests_passed": 4,
+    "sample_tests_total": 4
+  },
+  "coverage": {
+    "overall_package_pct": 88,
+    "implemented_modules_pct": 97.0,
+    "per_module_pct": {
+      "reviews/__init__.py": 100,
+      "reviews/classifier.py": 100,
+      "reviews/model.py": 100,
+      "reviews/preprocessing.py": 100,
+      "reviews/rules.py": 91,
+      "reviews/llm.py": 0
+    }
+  },
+  "performance": {
+    "cold_start_model_load_sec": 0.642263,
+    "batch_benchmarks": [
+      {
+        "batch_size": 1,
+        "repeats": 20,
+        "avg_total_sec": 0.00257,
+        "min_total_sec": 0.002385,
+        "max_total_sec": 0.0033,
+        "avg_latency_ms_per_review": 2.5704,
+        "reviews_per_sec": 389.0
+      },
+      {
+        "batch_size": 10,
+        "repeats": 15,
+        "avg_total_sec": 0.004011,
+        "min_total_sec": 0.003777,
+        "max_total_sec": 0.004544,
+        "avg_latency_ms_per_review": 0.4011,
+        "reviews_per_sec": 2493.1
+      },
+      {
+        "batch_size": 100,
+        "repeats": 10,
+        "avg_total_sec": 0.015116,
+        "min_total_sec": 0.014012,
+        "max_total_sec": 0.016909,
+        "avg_latency_ms_per_review": 0.1512,
+        "reviews_per_sec": 6615.3
+      },
+      {
+        "batch_size": 1000,
+        "repeats": 5,
+        "avg_total_sec": 0.119894,
+        "min_total_sec": 0.118066,
+        "max_total_sec": 0.124391,
+        "avg_latency_ms_per_review": 0.1199,
+        "reviews_per_sec": 8340.7
+      },
+      {
+        "batch_size": 10000,
+        "repeats": 3,
+        "avg_total_sec": 1.184271,
+        "min_total_sec": 1.178654,
+        "max_total_sec": 1.191948,
+        "avg_latency_ms_per_review": 0.1184,
+        "reviews_per_sec": 8444.0
+      }
+    ],
+    "weekly_report_execution": {
+      "total_input_rows": 1404,
+      "repeats": 5,
+      "avg_sec": 0.037376
+    }
+  },
+  "model_artifacts_bytes": {
+    "theme_model.joblib": 529668,
+    "sentiment_model.joblib": 307220,
+    "model_metadata.json": 1974
+  },
+  "bugs_fixed_in_audit": [
+    "Blank or whitespace-only inputs in classify() previously fell back to LogisticRegression intercept ('negative'); now return {'theme': 'other', 'sentiment': 'neutral'} without hitting model inference.",
+    "Removed unused hstack import in reviews/model.py.",
+    "Guarded review.get('text') is None safely in weekly_report()."
+  ],
+  "security_and_portability": {
+    "git_initialized": false,
+    "reviews_csv_gitignored": true,
+    "weekly_reports_json_gitignored": true,
+    "venv_gitignored": true,
+    "hardcoded_secrets_or_emails": false,
+    "offline_and_csv_independent": true
+  }
+}
