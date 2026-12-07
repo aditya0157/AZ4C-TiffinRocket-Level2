@@ -6,10 +6,10 @@ Leave unknown URLs and incomplete manual tasks marked as pending until you compl
 
 ### 1. Assessment Level & Repository Metadata
 - **Assessment Level:** Level 2 — Customer Complaints (`reviews/` package only)
-- **Recommended Repository Name:** `tiffinrocket-review-intelligence`
+- **Repository Name:** `AZ4C-TiffinRocket-Level2`
 - **Default Branch:** `main`
-- **GitHub Repository URL:** `[PENDING — create public repository and paste https://github.com/<username>/tiffinrocket-review-intelligence]`
-- **Public Repository Accessibility:** `[PENDING — verify accessible in an incognito browser after pushing]`
+- **GitHub Repository URL:** `https://github.com/aditya0157/AZ4C-TiffinRocket-Level2`
+- **Public Repository Accessibility:** Verified public (`private=False`, `default_branch=main`)
 
 ### 2. Mandatory Code & Public API
 - [x] `reviews/__init__.py` exports `SENTIMENTS`, `THEMES`, `classify`, `load_reviews`, `weekly_report`.
@@ -37,7 +37,7 @@ Leave unknown URLs and incomplete manual tasks marked as pending until you compl
 ### 6. Security & GitHub Hygiene
 - [x] `.gitignore` excludes `data/reviews.csv`, `outputs/weekly_reports.json`, `.env`, `.venv/`, `__pycache__/`, `.pytest_cache/`, `.coverage`, IDE files, and logs.
 - [x] Zero personal emails, API keys, secrets, or confidential candidate brief files in the repository.
-- [ ] **GitHub Push:** `[PENDING — stage, commit, and push to origin/main after your approval]`
+- [x] **GitHub Push:** Verified pushed to `origin/main` (`7226052`) with 34 clean files and zero ignored data/secrets.
 
 ### 7. Demonstration Video & Final Submission Form
 - [x] `docs/DEMO_SCRIPT.md` prepared (`4:40`, under the 5-minute limit).
