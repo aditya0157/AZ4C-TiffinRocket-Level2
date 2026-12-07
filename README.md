@@ -361,9 +361,6 @@ AZ4C-Campus-Challenge/
 
 ## 8. Honest AI Usage Disclosure
 
-> *[Review & Personalize Note: Confirm or adjust the bullet points below so every statement accurately reflects what you personally reviewed, modified, and verified before submission.]*
+Google Antigravity: Used for AI-assisted code implementation, debugging, test development, and documentation.
 
-- **ChatGPT:** Used during initial planning for project structuring, breaking the assignment into modular development phases, and drafting step-by-step development prompts.
-- **Google Antigravity (AI Coding Assistant):** Used for implementation assistance across modular Python files (`reviews/preprocessing.py`, `reviews/rules.py`, `reviews/model.py`, `reviews/classifier.py`), experiment/training/reporting scripts (`scripts/*.py`), unit/integration test creation (`tests/test_classifier.py`, `tests/test_weekly_report.py`), debugging edge cases (such as `numpy.str_` conversion and blank-input fallback), and drafting documentation (`README.md`, `RESEARCH.md`, `docs/*.md`).
-- **What was actually executed & verified locally:** Dataset generation via `data/generate.py`, EDA (`scripts/analyze_data.py`), grouped CV and held-out benchmarking (`scripts/compare_approaches.py`), model training (`scripts/train_models.py`), weekly report generation (`scripts/generate_report.py`), and all `41` `pytest` cases plus `pytest-cov` coverage and batch latency benchmarks were genuinely executed inside `.venv` on this machine.
-- **Personal review checkpoints *(candidate to confirm)*:** Review [reviews/classifier.py](reviews/classifier.py), [reviews/model.py](reviews/model.py), [RESEARCH.md](RESEARCH.md), and this disclosure in full so you can explain every design decision, metric, and trade-off in your own words during the demo video and technical interview.
+Testing and Validation: Dataset generation, model training, performance evaluation, weekly report generation, and automated testing were executed locally to validate project functionality.
